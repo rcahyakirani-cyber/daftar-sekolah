@@ -1,29 +1,30 @@
-<?php 
-class ProductModel extends Connection {
-    protected $nama_sekolah;
-    protected $lokasi;
-    protected $jenis_sekolah;
 
-    protected function findAll(){
-        $sql = 'SELECT * FROM products';
-        $result = $this->connect()->query($sql);
-        if($result->num_rows >0){
-            while ($data = mysqli_fetch_assoc($result)){
-                $product[] = $data;
-            }
-            return $product;
-        }
+<style>
+    ul {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background-color: #9583efff;
     }
 
-    protected function findOne($id){
-        $sql = 'SELECT * FROM products WHERE id = ' . $id;
-        $result = $this->connect()->query($sql);
-         if($result->num_rows >0){
-            while ($data = mysqli_fetch_assoc($result)){
-                $product[] = $data;
-            }
-            return $product;
-        }
+    li {
+        float: left;
     }
-}
-?>
+
+    li a {
+        display: block;
+        color: white;
+        text-align: center;
+        padding: 14px 16px;
+        text-decoration: none;
+    }
+
+    li a:hover:not(.active) {
+        background-color: #111;
+    }
+
+    .active {
+        background-color: #111;
+    }
+</style>
